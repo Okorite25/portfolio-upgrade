@@ -150,7 +150,6 @@ export default function ContactSection() {
                 Feel free to reach out through any of these channels.
               </p>
             </div>
-
             {socials.map((social, i) => (
               <motion.a
                 key={social.label}
@@ -161,9 +160,9 @@ export default function ContactSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 + i * 0.1 }}
-                className="glass rounded-xl p-5 flex items-center justify-between group hover:purple-glow transition-all duration-500 block"
+                className="glass rounded-xl p-5 flex items-center justify-between group border border-purple-400/20 hover:border-purple-400/50 hover:purple-glow transition-all duration-500 w-full"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 pointer-events-none">
                   <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors duration-300">
                     <social.icon size={20} className="text-purple-500" />
                   </div>
@@ -174,7 +173,7 @@ export default function ContactSection() {
                     <p className="text-muted-foreground text-sm">{social.handle}</p>
                   </div>
                 </div>
-                <ArrowUpRight size={18} className="text-muted-foreground group-hover:text-purple-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                <ArrowUpRight size={18} className="text-muted-foreground group-hover:text-purple-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 pointer-events-none" />
               </motion.a>
             ))}
           </motion.div>
