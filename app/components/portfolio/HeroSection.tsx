@@ -1,6 +1,7 @@
 "use client";
 import { motion } from 'framer-motion';
 import FloatingScene from './FloatingScene';
+import { useTheme } from './ThemeProvider';
 
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -22,35 +23,25 @@ const WhatsappIcon = () => (
 
 const containerVariants = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.3 }
-  }
+  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } }
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
-    }
-  }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } }
 };
 
 export default function HeroSection() {
+  const { theme } = useTheme();
+
   return (
     <section id="hero" className="relative min-h-[80vh] md:min-h-screen flex items-center overflow-hidden pt-20 md:pt-28">
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-lilac-deep/5 blur-[120px] animate-glow-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-lilac/5 blur-[100px] animate-glow-pulse" style={{ animationDelay: '2s' }} />
-
       <FloatingScene />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
 
-          {/* Code image — hidden on mobile, visible on desktop */}
+          {/* Code image */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -61,49 +52,41 @@ export default function HeroSection() {
               src="/images/new.png"
               alt="Coding"
               className="absolute inset-0 w-full h-full object-cover object-center"
-              style={{ filter: 'brightness(0.55) saturate(0.6) hue-rotate(200deg)' }}
+              style={{ filter: theme === 'dark' ? 'brightness(0.55) saturate(0.6) hue-rotate(200deg)' : 'brightness(0.85) saturate(0.5) hue-rotate(180deg)' }}
             />
-            <div className="absolute inset-y-0 left-0 w-1/2 z-10" style={{ background: 'linear-gradient(to right, #1B1325 0%, transparent 100%)' }} />
-            <div className="absolute inset-y-0 right-0 w-1/3 z-10" style={{ background: 'linear-gradient(to left, #1B1325 0%, transparent 100%)' }} />
-            <div className="absolute inset-x-0 top-0 h-1/3 z-10" style={{ background: 'linear-gradient(to bottom, #1B1325 0%, transparent 100%)' }} />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 z-10" style={{ background: 'linear-gradient(to top, #1B1325 0%, transparent 100%)' }} />
+            <div className="absolute inset-y-0 left-0 w-1/2 z-10" style={{ background: 'linear-gradient(to right, var(--background) 0%, transparent 100%)' }} />
+            <div className="absolute inset-y-0 right-0 w-1/3 z-10" style={{ background: 'linear-gradient(to left, var(--background) 0%, transparent 100%)' }} />
+            <div className="absolute inset-x-0 top-0 h-1/3 z-10" style={{ background: 'linear-gradient(to bottom, var(--background) 0%, transparent 100%)' }} />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 z-10" style={{ background: 'linear-gradient(to top, var(--background) 0%, transparent 100%)' }} />
           </motion.div>
 
           {/* Text Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="text-center lg:text-left order-first"
-          >
-            <motion.h1
-              variants={itemVariants}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6"
-            >
-              <span className="text-foreground">David-West</span>
-              <br />
-              <span className="text-foreground">Okorite</span>
-              <br />
-              <span className="text-lilac">Georgina</span>
+          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="text-center lg:text-left order-first">
+            <motion.h1 variants={itemVariants} className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
+              <span style={{ color: 'var(--foreground)' }}>David-West</span><br />
+              <span style={{ color: 'var(--foreground)' }}>Okorite</span><br />
+              <span style={{ color: 'var(--muted-foreground)' }}>Georgina</span>
             </motion.h1>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-muted-foreground text-lg md:text-xl max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0"
-            >
+            <motion.p variants={itemVariants} className="text-lg md:text-xl max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0" style={{ color: 'var(--muted-foreground)' }}>
               Turning ideas into modern, responsive, and engaging digital experiences.
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start items-center gap-4 mb-10">
-              {/* <a
-                href="#projects"
-                className="px-8 py-3.5 rounded-full bg-purple-200/30 text-plum font-semibold text-sm hover:bg-purple-300/50 transition-all duration-300"
-              >
-                View Projects
-              </a> */}
               <a
                 href="#contact"
-                className="px-8 py-3.5 rounded-full border border-purple-300 text-lilac text-sm font-medium hover:bg-purple-300/30 transition-all duration-300"
+                className="relative px-8 py-3.5 rounded-full text-sm font-medium transition-all duration-300 group overflow-hidden"
+                style={{ border: '1px solid var(--border)', color: 'var(--foreground)' }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'var(--foreground)';
+                  e.currentTarget.style.color = 'var(--background)';
+                  e.currentTarget.style.borderColor = 'var(--foreground)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.color = 'var(--foreground)';
+                  e.currentTarget.style.borderColor = 'var(--border)';
+                }}
               >
                 Get In Touch
               </a>
@@ -111,7 +94,18 @@ export default function HeroSection() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded-full border border-lilac/50 text-lilac text-sm font-medium hover:bg-purple-300/50 transition-all duration-300 flex items-center gap-2"
+                className="px-8 py-3.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2"
+                style={{ border: '1px solid var(--border)', color: 'var(--foreground)' }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'var(--foreground)';
+                  e.currentTarget.style.color = 'var(--background)';
+                  e.currentTarget.style.borderColor = 'var(--foreground)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.color = 'var(--foreground)';
+                  e.currentTarget.style.borderColor = 'var(--border)';
+                }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -123,20 +117,28 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="flex justify-center lg:justify-start items-center gap-5">
-              <a href="https://github.com/Okorite25" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-lilac transition-colors duration-300">
-                <GithubIcon />
-              </a>
-              <a href="https://linkedin.com/in/okorite-david-west-georgina-65845a413" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-lilac transition-colors duration-300">
-                <LinkedinIcon />
-              </a>
-              <a href="https://wa.me/2348145384411" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-lilac transition-colors duration-300">
-                <WhatsappIcon />
-              </a>
-              <div className="h-px w-16 bg-border" />
-              <span className="text-muted-foreground text-xs tracking-widest uppercase">Available for work</span>
+              {[
+                { href: 'https://github.com/Okorite25', icon: <GithubIcon /> },
+                { href: 'https://linkedin.com/in/okorite-david-west-georgina-65845a413', icon: <LinkedinIcon /> },
+                { href: 'https://wa.me/2348145384411', icon: <WhatsappIcon /> },
+              ].map((social, i) => (
+                <a
+                  key={i}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-all duration-300"
+                  style={{ color: 'var(--muted-foreground)' }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted-foreground)')}
+                >
+                  {social.icon}
+                </a>
+              ))}
+              <div className="h-px w-16" style={{ background: 'var(--border)' }} />
+              <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--muted-foreground)' }}>Available for work</span>
             </motion.div>
           </motion.div>
-
         </div>
       </div>
     </section>

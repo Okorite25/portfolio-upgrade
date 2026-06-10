@@ -10,10 +10,8 @@ const projects = [
     description: 'A cutting-edge e-commerce platform for a high-end shoe brand, featuring sleek design, and an intuitive shopping experience.',
     image: '/images/godfactor.png',
     tech: ['React', 'TypeScript', 'Tailwind CSS'],
-    github: '-',
+    github: '',
     live: 'https://godfactorbrand.com',
-    // featured: true,
-    // impact: 'Achieved 98 Lighthouse performance score with 40% faster load times',
   },
   {
     title: 'SHOP.CO',
@@ -22,8 +20,6 @@ const projects = [
     tech: ['Next.js', 'React', 'Tailwind CSS'],
     github: 'https://github.com/Okorite25/shopco',
     live: 'https://shop-co-nine-beta.vercel.app/',
-    // featured: true,
-    // impact: 'Increased conversion rates by 35% through optimized UX design',
   },
   {
     title: 'Beginners Portfolio',
@@ -32,8 +28,6 @@ const projects = [
     tech: ['React', 'Tailwind CSS'],
     github: 'https://github.com/Okorite25/beginners-portfolio',
     live: 'https://davidwestokoritegeorgina.vercel.app/',
-    // featured: false,
-    // impact: 'Featured on multiple design showcase platforms',
   },
   {
     title: 'MEGA.NEWS',
@@ -42,8 +36,6 @@ const projects = [
     tech: ['React', 'TypeScript', 'Tailwind CSS'],
     github: 'https://github.com/Okorite25/mega-news',
     live: 'https://magazine-theta-lake.vercel.app/',
-    // featured: false,
-    // impact: 'Processed over $2M in transactions within the first quarter',
   },
 ];
 
@@ -54,11 +46,9 @@ export default function ProjectsSection() {
   const [itemsPerView, setItemsPerView] = useState(2);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Responsive items per view
   useEffect(() => {
     const update = () => {
       if (window.innerWidth < 640) setItemsPerView(1);
-      else if (window.innerWidth < 768) setItemsPerView(2);
       else setItemsPerView(2);
     };
     update();
@@ -76,7 +66,6 @@ export default function ProjectsSection() {
     setCurrent((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
-  // Autoplay
   useEffect(() => {
     timerRef.current = setTimeout(next, AUTOPLAY_DELAY);
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
@@ -86,8 +75,6 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="relative py-12 md:py-16 overflow-hidden scroll-mt-20">
-      <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-purple-500/5 blur-[120px]" />
-
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           title="PROJECTS"
@@ -95,18 +82,19 @@ export default function ProjectsSection() {
           align="center"
         />
 
-        {/* Carousel wrapper */}
         <div className="relative">
           {/* Prev button */}
           <button
             onClick={prev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 rounded-full glass flex items-center justify-center text-foreground hover:text-purple-400 transition-colors duration-300 shadow-lg"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg"
+            style={{ background: 'var(--muted)', color: 'var(--foreground)', border: '1px solid var(--border)' }}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--foreground)', e.currentTarget.style.borderColor = 'var(--foreground)')}
+            onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border)')}
             aria-label="Previous"
           >
             <ChevronLeft size={20} />
           </button>
 
-          {/* Track */}
           <div className="overflow-x-hidden py-3">
             <div
               className="flex transition-transform duration-500 ease-in-out"
@@ -127,7 +115,8 @@ export default function ProjectsSection() {
           {/* Next button */}
           <button
             onClick={next}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 rounded-full glass flex items-center justify-center text-foreground hover:text-purple-400 transition-colors duration-300 shadow-lg"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-lg"
+            style={{ background: 'var(--muted)', color: 'var(--foreground)', border: '1px solid var(--border)' }}
             aria-label="Next"
           >
             <ChevronRight size={20} />
@@ -140,11 +129,12 @@ export default function ProjectsSection() {
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`rounded-full transition-all duration-300 ${
-                i === current
-                  ? 'w-6 h-2 bg-purple-400'
-                  : 'w-2 h-2 bg-purple-400/30 hover:bg-purple-400/60'
-              }`}
+              className="rounded-full transition-all duration-300"
+              style={{
+                width: i === current ? '24px' : '8px',
+                height: '8px',
+                background: i === current ? 'var(--foreground)' : 'var(--border)',
+              }}
               aria-label={`Go to slide ${i + 1}`}
             />
           ))}

@@ -9,7 +9,7 @@ import Footer from './components/portfolio/Footer';
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-[#1B1325] text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
       <HeroSection />
       <AboutSection />

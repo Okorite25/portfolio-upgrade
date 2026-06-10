@@ -109,17 +109,19 @@ function SkillCard({ skill }: { skill: typeof skills[0] }) {
     <div
       className="group cursor-default mx-3 rounded-2xl p-5 transition-all duration-500 flex flex-col items-center justify-center gap-3 min-w-[110px]"
       style={{
-        background: 'rgba(255, 255, 255, 0.05)',
+        background: 'var(--muted)',
+        border: '1px solid var(--border)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255, 255, 255, 0.10)',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08)',
       }}
     >
       <div className="transition-transform duration-300 group-hover:scale-110">
         {skill.icon}
       </div>
-      <span className="text-sm font-medium text-white/80 group-hover:text-white transition-colors duration-300 text-center whitespace-nowrap">
+      <span
+        className="text-sm font-medium transition-colors duration-300 text-center whitespace-nowrap"
+        style={{ color: 'var(--foreground)' }}
+      >
         {skill.name}
       </span>
     </div>
@@ -131,8 +133,6 @@ export default function SkillsSection() {
 
   return (
     <section id="skills" className="relative py-10 md:py-16 overflow-hidden scroll-mt-20">
-      <div className="absolute top-1/3 right-0 w-[400px] h-[400px] rounded-full bg-purple-500/5 blur-[120px]" />
-
       <div className="max-w-7xl mx-auto px-6 text-center">
         <SectionHeading
           title="SKILLS"
@@ -142,8 +142,15 @@ export default function SkillsSection() {
       </div>
 
       <div className="relative mt-10 overflow-hidden">
-        <div className="absolute left-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-r from-[#1B1325] to-transparent pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 z-10 bg-gradient-to-l from-[#1B1325] to-transparent pointer-events-none" />
+        {/* Fade edges using CSS variable */}
+        <div
+          className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
+          style={{ background: 'linear-gradient(to right, var(--background), transparent)' }}
+        />
+        <div
+          className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
+          style={{ background: 'linear-gradient(to left, var(--background), transparent)' }}
+        />
 
         <div
           className="flex items-center"

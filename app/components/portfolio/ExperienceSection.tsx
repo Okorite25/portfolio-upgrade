@@ -19,10 +19,10 @@ const experiences = [
   },
   {
     year: '2025 - Present',
-    role: 'Self-Taught Frontend Developer',
-    company: 'Independent Learning',
-    description: 'Began my frontend development journey through YouTube tutorials and freeCodeCamp, dedicating consistent hours to mastering HTML, CSS, JavaScript, and React. Built real-world projects from scratch to solidify my understanding of modern web development principles and best practices.',
-    highlights: ['freeCodeCamp', 'YouTube', 'HTML & CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
+    role: 'Mentored Frontend Developer',
+    company: 'Personal Tutoring & Mentorship',
+    description: 'Support from a Senior Full Stack Developer.',
+    highlights: ['Mentorship', 'freeCodeCamp', 'YouTube', 'HTML & CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS'],
   },
 ];
 
@@ -49,30 +49,36 @@ function TimelineItem({ exp, index, isLast }: TimelineItemProps) {
     >
       {/* Timeline line */}
       <div className="hidden md:flex flex-col items-center">
-        <div className="w-4 h-4 rounded-full bg-purple-400 purple-glow shrink-0 mt-2" />
-        {!isLast && <div className="w-px flex-1 bg-gradient-to-b from-purple-400/40 to-transparent" />}
+        <div className="w-4 h-4 rounded-full shrink-0 mt-2" style={{ background: 'var(--foreground)' }} />
+        {!isLast && (
+          <div className="w-px flex-1" style={{ background: 'linear-gradient(to bottom, var(--border), transparent)' }} />
+        )}
       </div>
 
       {/* Content */}
       <div className="flex-1 pb-12">
-        <div className="glass rounded-2xl p-6 md:p-8 hover:purple-100 transition-all duration-500 group">
+        <div className="glass rounded-2xl p-6 md:p-8 transition-all duration-500 group" style={{ border: '1px solid var(--border)' }}>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
             <div>
-              <h3 className="font-display text-xl font-bold text-foreground group-hover:text-purple-400 transition-colors duration-300">
+              <h3 className="font-display text-xl font-bold transition-colors duration-300" style={{ color: 'var(--foreground)' }}>
                 {exp.role}
               </h3>
-              <p className="text-purple-400/80 text-sm">{exp.company}</p>
+              <p className="text-sm" style={{ color: 'var(--muted-foreground)' }}>{exp.company}</p>
             </div>
-            <span className="text-muted-foreground text-sm font-medium shrink-0">
+            <span className="text-sm font-medium shrink-0" style={{ color: 'var(--muted-foreground)' }}>
               {exp.year}
             </span>
           </div>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+          <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--muted-foreground)' }}>
             {exp.description}
           </p>
           <div className="flex flex-wrap gap-2">
             {exp.highlights.map((h) => (
-              <span key={h} className="px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 text-xs font-medium">
+              <span
+                key={h}
+                className="px-3 py-1 rounded-full text-xs font-medium"
+                style={{ background: 'var(--muted)', color: 'var(--foreground)' }}
+              >
                 {h}
               </span>
             ))}
@@ -86,15 +92,12 @@ function TimelineItem({ exp, index, isLast }: TimelineItemProps) {
 export default function ExperienceSection() {
   return (
     <section id="experience" className="relative py-12 md:py-16 pb-0 md:pb-0 overflow-hidden scroll-mt-20">
-      <div className="absolute top-1/2 right-0 w-[300px] h-[300px] rounded-full bg-purple-400/5 blur-[100px]" />
-
       <div className="max-w-4xl mx-auto px-6">
         <SectionHeading
           title="EXPERIENCE"
-          subtitle="My  Professional Journey and Career Milestones"
+          subtitle="My Professional Journey and Career Milestones"
           align="center"
         />
-
         <div className="space-y-0">
           {experiences.map((exp, i) => (
             <TimelineItem
