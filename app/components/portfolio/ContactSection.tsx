@@ -1,7 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Mail, X, ArrowUpRight } from 'lucide-react';
+import { Send, Mail, ArrowUpRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { Input } from '../../components/ui/input';
 import { Textarea } from '../../components/ui/textarea';
@@ -25,10 +25,16 @@ const LinkedinIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
+const XIcon = ({ size = 20 }: { size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" style={{ pointerEvents: 'none' }}>
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
 const socials = [
   { icon: GithubIcon, label: 'GitHub', href: 'https://github.com/Okorite25', handle: '@Okorite25' },
   { icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/in/okorite-david-west-georgina-65845a413', handle: 'David-West Okorite Georgina' },
-  { icon: X, label: 'X (Twitter)', href: 'https://x.com/dev_biggeorgina', handle: '@Dev_BigGeorgina' },
+  { icon: XIcon, label: 'X (Twitter)', href: 'https://x.com/dev_biggeorgina', handle: '@Dev_BigGeorgina' },
   { icon: Mail, label: 'Email', href: 'mailto:davidwestokorite2@gmail.com', handle: 'davidwestokorite2@gmail.com' },
 ];
 
