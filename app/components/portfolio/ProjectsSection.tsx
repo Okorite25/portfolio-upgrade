@@ -37,9 +37,17 @@ const projects = [
     github: 'https://github.com/Okorite25/mega-news',
     live: 'https://magazine-theta-lake.vercel.app/',
   },
+  {
+    title: 'Benny Miles Portfolio',
+    description: 'A visually stunning portfolio website designed to showcase the work of a Graphics Designer.',
+    image: '/images/benny.png',
+    tech: ['React', 'TypeScript', 'Tailwind CSS'],
+    github: 'https://github.com/Okorite25/benny_miles',
+    live: 'https://benny-miles.vercel.app/',
+  },
 ];
 
-const AUTOPLAY_DELAY = 5000;
+const AUTOPLAY_DELAY = 8000;
 
 export default function ProjectsSection() {
   const [current, setCurrent] = useState(0);
